@@ -18,7 +18,7 @@ A from-scratch walkthrough of the NumPy building blocks behind neural networks, 
 - A minimal RNN cell processing a token sequence, with one-hot label encoding
 - Training a logistic regression classifier from scratch with gradient descent, including a train/test split and an accuracy metric
 
-### 2. [Scikit-Learn & Data Visualization Notebooks](sklearn/)
+### 2. [Scikit-Learn & Data Visualization Notebooks](sklearn_handson/)
 A folder of hands-on notebooks covering classical ML with `scikit-learn` and exploratory data visualization with `Plotly` and `Seaborn`.
 
 **Topics Covered:**
