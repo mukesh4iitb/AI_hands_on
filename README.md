@@ -1,34 +1,23 @@
-# Machine Learning Hands-On Tutorials
+# Machine-Learning Interatomic Potentials (MLIPs): Models, Developers & Papers
 
-This repository contains hands-on machine learning code and notebooks. (Note: I created it for my hands on practice).
+A curated guide to universal machine-learning interatomic potentials: who develops them, their key papers and code, and a hands-on notebook that runs them on real materials-property calculations.
 
+**Explore this repository**
 
-### 1. [NumPy for AI](numpy_for_AI.py)
-A from-scratch walkthrough of the NumPy building blocks behind neural networks, based on the NPTEL course ["Mathematical Foundations of Generative AI"](https://www.youtube.com/watch?v=E79ld44pfGM) by Prof. Prathosh A P (IISc).
+| Part | What it covers |
+|------|----------------|
+| **MLIP models** (this page) | Hands-on MatCalc notebook, model overview, and papers for each developer group |
+| [**Atomistic datasets**](docs/datasets.md) | Training and benchmark datasets (GDB, QM9, ANI, MPtrj, MatPES, OMat24, OMol25, WBM, …) with journal and arXiv links |
+| [**Hands-on foundations**](docs/foundations.md) | NumPy from scratch, scikit-learn and data-visualization notebooks |
 
-**Topics Covered:**
-- Array creation, reshaping, and flattening
-- Linear layers via matrix multiplication (`X @ W + b`) and shape tracking across layers
-- Activation functions: `ReLU`, `sigmoid`, `softmax`
-- Numerical stability of `softmax` (overflow/underflow demo with a naive vs. stable implementation)
-- A simple multi-layer perceptron (MLP) forward pass
-- Loss functions: mean squared error and cross-entropy (one-hot and class-index variants)
-- Image representations (grayscale vs. multi-channel) and a manual 2D convolution and max-pooling implementation
-- A minimal RNN cell processing a token sequence, with one-hot label encoding
-- Training a logistic regression classifier from scratch with gradient descent, including a train/test split and an accuracy metric
+---
 
-### 2. [Scikit-Learn & Data Visualization Notebooks](sklearn_handson/)
-A folder of hands-on notebooks covering classical ML with `scikit-learn` and exploratory data visualization with `Plotly` and `Seaborn`.
+## Hands-on: [Materials Science with MatCalc & Universal ML Potentials](matcalc_handson.ipynb)
 
-**Topics Covered:**
-- [`python-sklearn-linear-regression.ipynb`](sklearn/python-sklearn-linear-regression.ipynb): End-to-end linear regression walkthrough (from [Jovian's Zero to Data Science Bootcamp](https://zerotodatascience.com)) on a medical insurance charges dataset (`medical.csv`) — EDA, correlation analysis, single- and multi-feature regression, categorical encoding (binary and one-hot), feature scaling with `StandardScaler`, and train/test evaluation with RMSE
-- [`plotly_express_and_graph.ipynb`](sklearn/plotly_express_and_graph.ipynb): Quick tour of `plotly.express` chart types — scatter, line, bar, histogram, pie, and box plots
-- [`searborn_axis_and_figure_level_plots.ipynb`](sklearn/searborn_axis_and_figure_level_plots.ipynb): Difference between `seaborn`'s axis-level (`barplot`, `boxplot`, `violinplot`) and figure-level (`relplot`, `catplot`, `lmplot`, `pairplot`) plotting functions
-
-### 3. [Materials Science with MatCalc & Universal ML Potentials](matcalc_handson.ipynb)
 A hands-on tour of computational materials science, inspired by a [tutorial by Prof. Anubhav Jain](https://www.youtube.com/watch?v=57Elhe4IIhI), combining `pymatgen`, `matcalc`, and universal machine-learning interatomic potentials.
 
 **Topics Covered:**
+
 - Loading and visualizing crystal structures (`pymatgen`, `crystal_toolkit`) from CIF files (`structures/`, `structures_batch/`)
 - Structure perturbation and lattice scaling
 - Structure relaxation with universal force-field calculators (`PBE`, `r2SCAN`, and `MACE-MP`)
@@ -36,68 +25,26 @@ A hands-on tour of computational materials science, inspired by a [tutorial by P
 - Phonon calculations, including band structure, density of states, and heat capacity vs. temperature
 - Batch elastic property calculations (bulk and shear modulus, elastic tensor) across a set of CIF structures
 
-
-# Machine-Learning Interatomic Potentials (MLIPs): Models, Developers & Papers
+---
 
 ## Overview
 
-| # | Model / Framework | Developed by |
-|---|-------------------|--------------|
-| 1 | **FAIRChem** (UMA, eSEN, EquiformerV2…) | Facebook (Meta) – FAIR Chemistry |
-| 2 | **MatterSim** | Microsoft (Microsoft Research AI for Science) |
-| 3 | **Orb** | Orbital Materials |
-| 4 | **MACE** | Cambridge University |
-| 5 | **MatGL** | MP group (group name is **MatML**) |
-| 6 | **NequIP** & **Allegro** | Boris Kozinsky group (Harvard) |
+| # | Model / Framework                               | Developed by                                        |
+| - | ----------------------------------------------- | --------------------------------------------------- |
+| 1 | **MACE**                                  | Cambridge University                                |
+| 2 | **MatGL**                                 | MP group (group name is **MatML**)            |
+| 3 | **NequIP** & **Allegro**            | Boris Kozinsky group (Harvard)                      |
+| 4 | **MatterSim**                             | Microsoft (Microsoft Research AI for Science)       |
+| 5 | **FAIRChem** (UMA, eSEN, EquiformerV2…)  | Facebook (Meta) – FAIR Chemistry                   |
+| 6 | **Orb**                                   | Orbital Materials                                   |
 | 7 | **HDNNP** (Behler–Parrinello NN), RuNNer | Prof. Jörg Behler group (Ruhr-Universität Bochum) |
-| 8 | **ALIGNN-FF** (JARVIS) | Dr. Kamal Choudhary (NIST) |
+| 8 | **ALIGNN-FF** (JARVIS)                    | Dr. Kamal Choudhary (NIST)                          |
 
-> Note on #5: MatGL is developed by Shyue Ping Ong's **Materials Virtual Lab** (UC San Diego) together with the Materials Project and Intel Labs. Its ecosystem is called **MatML**.
-
----
-
-## 1. FAIRChem → Facebook (Meta)
-
-**Key model paper**
-- **UMA: A Family of Universal Models for Atoms** (Wood, Dzamba, Fu, Gao, Shuaibi, … Zitnick), *NeurIPS 2025*. arXiv: [2506.23971](https://arxiv.org/abs/2506.23971)
-- Code: [github.com/facebookresearch/fairchem](https://github.com/facebookresearch/fairchem)
-
-**FAIRChem datasets & papers**
-
-| # | Dataset | Domain | Partners | Journal | arXiv |
-|---|---------|--------|----------|---------|-------|
-| 1 | **OC20**: Open Catalyst 2020 | Catalysis | Carnegie Mellon University | ACS Catalysis 2021, 11, 6059–6072 ([10.1021/acscatal.0c04525](https://doi.org/10.1021/acscatal.0c04525)) | [2010.09990](https://arxiv.org/abs/2010.09990) |
-| 2 | **OC22**: Open Catalyst 2022 | Oxide electrocatalysts | Carnegie Mellon University | ACS Catalysis 2023 ([10.1021/acscatal.2c05426](https://doi.org/10.1021/acscatal.2c05426)) | [2206.08917](https://arxiv.org/abs/2206.08917) |
-| 3 | **ODAC23**: Open DAC 2023 | Sorbents for direct air capture (MOFs) | Georgia Tech | ACS Central Science 2024, 10, 923–941 ([10.1021/acscentsci.3c01629](https://doi.org/10.1021/acscentsci.3c01629)) | [2311.00341](https://arxiv.org/abs/2311.00341) |
-| 4 | **OMat24**: Open Materials 2024 | Inorganic materials | Meta in-house | Preprint only | [2410.12771](https://arxiv.org/abs/2410.12771) |
-| 5 | **OMol25**: Open Molecules 2025 | Molecules | Lawrence Berkeley National Lab and others | Preprint only | [2505.08762](https://arxiv.org/abs/2505.08762) |
-| 6 | **OPoly26**: Open Polymers 2026 | Polymers | Lawrence Livermore and Lawrence Berkeley National Labs | Preprint only | [2512.23117](https://arxiv.org/abs/2512.23117) |
-| 7 | **OMC25**: Open Molecular Crystals 2025 | Molecular crystals | Academic collaborators | Scientific Data 2026, 13, 354 ([10.1038/s41597-026-06628-2](https://doi.org/10.1038/s41597-026-06628-2)) | [2508.02651](https://arxiv.org/abs/2508.02651) |
-
-```
-FAIRChem (Facebook / Meta)
- ├── Model:    UMA
- └── Datasets: OC20 · OC22 · ODAC23 · OMat24 · OMol25 · OPoly26 · OMC25
-```
+> Note on #2: MatGL is developed by Shyue Ping Ong's **Materials Virtual Lab** (UC San Diego) together with the Materials Project and Intel Labs. Its ecosystem is called **MatML**.
 
 ---
 
-## 2. MatterSim → Microsoft
-
-- **MatterSim: A Deep Learning Atomistic Model Across Elements, Temperatures and Pressures** (Yang, Hu, Zhou, … Hao, Lu), 2024. arXiv: [2405.04967](https://arxiv.org/abs/2405.04967)
-- Code: [github.com/microsoft/mattersim](https://github.com/microsoft/mattersim)
-
----
-
-## 3. Orb → Orbital Materials
-
-- **Orb-v3: atomistic simulation at scale** (Rhodes, Vandenhaute, Šimkus, Gin, Godwin, Duignan, Neumann), 2025. arXiv: [2504.06231](https://arxiv.org/abs/2504.06231)
-- **Orb: A Fast, Scalable Neural Network Potential** (Neumann et al.; Orb v1/v2), 2024. arXiv: [2410.22570](https://arxiv.org/abs/2410.22570)
-- Code: [github.com/orbital-materials/orb-models](https://github.com/orbital-materials/orb-models)
-
----
-
-## 4. MACE → Cambridge University
+## 1. MACE → Cambridge University
 
 - **MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields** (Batatia, Kovács, Simm, Ortner, Csányi), *NeurIPS 2022*. arXiv: [2206.07697](https://arxiv.org/abs/2206.07697)
 - **A foundation model for atomistic materials chemistry** (MACE-MP-0; Batatia et al.), arXiv: [2401.00096](https://arxiv.org/abs/2401.00096)
@@ -105,7 +52,7 @@ FAIRChem (Facebook / Meta)
 
 ---
 
-## 5. MatGL → MP group (MatML)
+## 2. MatGL → MP group (MatML)
 
 **The MatML ecosystem:**
 
@@ -116,23 +63,55 @@ MatGL (MP group / MatML)
  └── MatCalc
 ```
 
-| Tool | Paper |
-|------|-------|
-| **MatGL** | **Materials Graph Library (MatGL), an open-source graph deep learning library for materials science and chemistry** (Ko, Deng, Nassar, … Ceder, Miret, Ong), *npj Computational Materials* 2025 ([10.1038/s41524-025-01742-y](https://doi.org/10.1038/s41524-025-01742-y)). arXiv: [2503.03837](https://arxiv.org/abs/2503.03837) |
-| **M3GNet** (main MatGL potential) | **A universal graph deep learning interatomic potential for the periodic table** (Chen & Ong), *Nature Computational Science* 2022 ([10.1038/s43588-022-00349-3](https://doi.org/10.1038/s43588-022-00349-3)). arXiv: [2202.02450](https://arxiv.org/abs/2202.02450) |
-| **MatPES** | **A Foundational Potential Energy Surface Dataset for Materials** (Kaplan, Liu, Qi, … Persson, Ong), 2025. arXiv: [2503.04070](https://arxiv.org/abs/2503.04070) |
-| **MatCalc** | No dedicated paper. See [github.com/materialsvirtuallab/matcalc](https://github.com/materialsvirtuallab/matcalc) |
+| Tool                                                                                             | Paper                                                                                                                                                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **MatGL**                                                                                  | **Materials Graph Library (MatGL), an open-source graph deep learning library for materials science and chemistry** (Ko, Deng, Nassar, … Ceder, Miret, Ong), *npj Computational Materials* 2025 ([10.1038/s41524-025-01742-y](https://doi.org/10.1038/s41524-025-01742-y)). arXiv: [2503.03837](https://arxiv.org/abs/2503.03837)      |
+| **M3GNet** (main MatGL potential)                                                          | **A universal graph deep learning interatomic potential for the periodic table** (Chen & Ong), *Nature Computational Science* 2022 ([10.1038/s43588-022-00349-3](https://doi.org/10.1038/s43588-022-00349-3)). arXiv: [2202.02450](https://arxiv.org/abs/2202.02450)                                                                    |
+| **MatPES**                                                                                 | **A Foundational Potential Energy Surface Dataset for Materials** (Kaplan, Liu, Qi, … Persson, Ong), 2025. arXiv: [2503.04070](https://arxiv.org/abs/2503.04070)                                                                                                                                                                        |
+| **MatCalc**                                                                                | **MatCalc: A Workflow Harness for Materials Property Calculation and Benchmarking** (Runze Liu, Atul C. Thakur, Mgcini Keith Phuthi, Sojung Koo, Ji Qi, Tsz Wai Ko, Andrew S. Rosen, Shyue Ping Ong), 2026. arXiv: [2611.40407](https://arxiv.org/abs/2611.40407). Code: [github.com/materialsvirtuallab/matcalc](https://github.com/materialsvirtuallab/matcalc) |
 | **CHGNet** (Prof. Gerbrand Ceder, UC Berkeley / Materials Project; also included in MatGL) | **CHGNet as a pretrained universal neural network potential for charge-informed atomistic modelling** (Deng, Zhong, Jun, Riebesell, Han, Bartel, Ceder), *Nature Machine Intelligence* 5, 1031 (2023) ([10.1038/s42256-023-00716-3](https://doi.org/10.1038/s42256-023-00716-3)). arXiv: [2302.14231](https://arxiv.org/abs/2302.14231) |
 
 > Prof. Gerbrand Ceder (Materials Project co-founder) is counted here within MatML. He is a co-author on the MatGL and MatPES papers.
 
 ---
 
-## 6. Boris Kozinsky group → NequIP & Allegro
+## 3. Boris Kozinsky group → NequIP & Allegro
 
 - **NequIP**: **E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials** (Batzner, Musaelian, Sun, Geiger, Mailoa, Kornbluth, Molinari, Smidt, Kozinsky), *Nature Communications* 13, 2453 (2022) ([10.1038/s41467-022-29939-5](https://doi.org/10.1038/s41467-022-29939-5)). arXiv: [2101.03164](https://arxiv.org/abs/2101.03164)
 - **Allegro**: **Learning local equivariant representations for large-scale atomistic dynamics** (Musaelian, Batzner, Johansson, Sun, Owen, Kornbluth, Kozinsky), *Nature Communications* 14, 579 (2023) ([10.1038/s41467-023-36329-y](https://doi.org/10.1038/s41467-023-36329-y)). arXiv: [2204.05249](https://arxiv.org/abs/2204.05249)
 - Code: [github.com/mir-group/nequip](https://github.com/mir-group/nequip) · [github.com/mir-group/allegro](https://github.com/mir-group/allegro)
+
+---
+
+## 4. MatterSim → Microsoft
+
+- **MatterSim: A Deep Learning Atomistic Model Across Elements, Temperatures and Pressures** (Yang, Hu, Zhou, … Hao, Lu), 2024. arXiv: [2405.04967](https://arxiv.org/abs/2405.04967)
+- Code: [github.com/microsoft/mattersim](https://github.com/microsoft/mattersim)
+
+---
+
+## 5. FAIRChem → Facebook (Meta)
+
+**Key model papers**
+
+- **eSCN (2023): Reducing SO(3) Convolutions to SO(2) for Efficient Equivariant GNNs** (Saro Passaro, C. Lawrence Zitnick), *ICML 2023*, PMLR 202, 27420–27438 ([proceedings](https://proceedings.mlr.press/v202/passaro23a.html)). arXiv: [2302.03655](https://arxiv.org/abs/2302.03655)
+- **eSEN (2025): Learning Smooth and Expressive Interatomic Potentials for Physical Property Prediction** (Xiang Fu, Brandon M. Wood, Luis Barroso-Luque, Daniel S. Levine, Meng Gao, Misko Dzamba, C. Lawrence Zitnick), *ICML 2025*, PMLR 267, 17875–17893 ([proceedings](https://proceedings.mlr.press/v267/fu25h.html)). arXiv: [2502.12147](https://arxiv.org/abs/2502.12147)
+- **UMA (2025): A Family of Universal Models for Atoms** (Wood, Dzamba, Fu, Gao, Shuaibi, … Zitnick), *NeurIPS 2025*. arXiv: [2506.23971](https://arxiv.org/abs/2506.23971)
+- Code: [github.com/facebookresearch/fairchem](https://github.com/facebookresearch/fairchem)
+
+```
+FAIRChem (Facebook / Meta)
+ ├── Models:   eSCN · eSEN · UMA
+ └── Datasets: OC20 · OC22 · ODAC23 · ODAC25 · OMat24 · OMol25 · OMC25 · OPoly26
+```
+
+---
+
+## 6. Orb → Orbital Materials
+
+- **Orb-v3: atomistic simulation at scale** (Rhodes, Vandenhaute, Šimkus, Gin, Godwin, Duignan, Neumann), 2025. arXiv: [2504.06231](https://arxiv.org/abs/2504.06231)
+- **Orb: A Fast, Scalable Neural Network Potential** (Neumann et al.; Orb v1/v2), 2024. arXiv: [2410.22570](https://arxiv.org/abs/2410.22570)
+- Code: [github.com/orbital-materials/orb-models](https://github.com/orbital-materials/orb-models)
 
 ---
 
@@ -145,7 +124,10 @@ MatGL (MP group / MatML)
 
 ## 8. Dr. Kamal Choudhary (NIST) → ALIGNN-FF
 
-- **Unified graph neural network force-field for the periodic table** (Choudhary et al.), *Digital Discovery* 2, 346 (2023) ([10.1039/D2DD00096B](https://doi.org/10.1039/D2DD00096B)). arXiv: [2209.05554](https://arxiv.org/abs/2209.05554)
+- **Unified graph neural network force-field for the periodic table: solid state applications** (Kamal Choudhary, Brian DeCost, Lily Major, Keith Butler, Jeyan Thiyagalingam, Francesca Tavazza), *Digital Discovery* 2, 346 (2023) ([10.1039/D2DD00096B](https://doi.org/10.1039/D2DD00096B)). arXiv: [2209.05554](https://arxiv.org/abs/2209.05554)
+- **ALIGNN-d: Efficient and interpretable graph network representation for angle-dependent properties applied to optical spectroscopy** (Tim Hsu, Tuan Anh Pham, Nathan Keilbart, Stephen Weitzner, James Chapman, Penghao Xiao, S. Roger Qiu, Xiao Chen, Brandon C. Wood), *npj Computational Materials* 8, 151 (2022) ([10.1038/s41524-022-00841-4](https://doi.org/10.1038/s41524-022-00841-4)). arXiv: [2109.11576](https://arxiv.org/abs/2109.11576)
+  > ALIGNN-d is from Brandon Wood's group at Lawrence Livermore National Lab, not Choudhary's group. It extends ALIGNN by adding dihedral angles, so it is listed here.
+  >
 - Code: [github.com/usnistgov/alignn](https://github.com/usnistgov/alignn)
 
 ---
@@ -154,22 +136,23 @@ MatGL (MP group / MatML)
 
 ### Academic groups
 
-| Group | Models | Representative papers |
-|-------|--------|-----------------------|
-| **Prof. Michele Ceriotti** (COSMO, EPFL) | PET, PET-MAD, PET-OAM | • **PET-MAD as a lightweight universal interatomic potential for advanced materials modeling** (Mazitov, Bigi, … Ceriotti), *Nat. Commun.* 16, 10653 (2025) ([10.1038/s41467-025-65662-7](https://doi.org/10.1038/s41467-025-65662-7)). arXiv: [2503.14118](https://arxiv.org/abs/2503.14118) |
-| **Prof. Seungwu Han** (Seoul National University) | SevenNet | • **Scalable parallel algorithm for graph neural network interatomic potentials in molecular dynamics simulations** (Park et al.), *J. Chem. Theory Comput.* 20, 4857 (2024) ([10.1021/acs.jctc.4c00190](https://doi.org/10.1021/acs.jctc.4c00190)) |
-| **Prof. Ralf Drautz** (ICAMS, Ruhr-Universität Bochum) | ACE, GRACE | • **Atomic cluster expansion for accurate and transferable interatomic potentials** (Drautz), *Phys. Rev. B* 99, 014104 (2019) ([10.1103/PhysRevB.99.014104](https://doi.org/10.1103/PhysRevB.99.014104))<br>• **Graph atomic cluster expansion for semilocal interactions beyond equivariant message passing** (Bochkarev, Lysogorskiy, Drautz), *Phys. Rev. X* 14, 021036 (2024) |
-| **Prof. Olexandr Isayev** (Carnegie Mellon) & **Prof. Adrian Roitberg** (U. Florida) | ANI, AIMNet2 | • **ANI-1: an extensible neural network potential with DFT accuracy at force field computational cost** (Smith, Isayev, Roitberg), *Chem. Sci.* 8, 3192 (2017) ([10.1039/C6SC05720A](https://doi.org/10.1039/C6SC05720A))<br>• **AIMNet2: a neural network potential to meet your neutral, charged, organic, and elemental-organic needs** (Anstine, Zubatyuk, Isayev), *Chem. Sci.* 16, 10228 (2025) ([10.1039/d4sc08572h](https://doi.org/10.1039/d4sc08572h)) |
-| **Prof. Klaus-Robert Müller** (TU Berlin / BIFOLD) | SchNet, SpookyNet, So3krates | • **SchNet – A deep learning architecture for molecules and materials** (Schütt, Sauceda, Kindermans, Tkatchenko, Müller), *J. Chem. Phys.* 148, 241722 (2018) ([10.1063/1.5019779](https://doi.org/10.1063/1.5019779)) |
+| Group                                                                                            | Models                       | Representative papers                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------ | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Prof. Michele Ceriotti** (COSMO, EPFL)                                                   | PET, PET-MAD, PET-OAM        | • **PET-MAD as a lightweight universal interatomic potential for advanced materials modeling** (Mazitov, Bigi, … Ceriotti), *Nat. Commun.* 16, 10653 (2025) ([10.1038/s41467-025-65662-7](https://doi.org/10.1038/s41467-025-65662-7)). arXiv: [2503.14118](https://arxiv.org/abs/2503.14118)                                                                                                                                                                        |
+| **Prof. Seungwu Han** (Seoul National University)                                          | SevenNet                     | • **Scalable parallel algorithm for graph neural network interatomic potentials in molecular dynamics simulations** (Park et al.), *J. Chem. Theory Comput.* 20, 4857 (2024) ([10.1021/acs.jctc.4c00190](https://doi.org/10.1021/acs.jctc.4c00190))                                                                                                                                                                                                                  |
+| **Prof. Ralf Drautz** (ICAMS, Ruhr-Universität Bochum)                                    | ACE, GRACE                   | • **Atomic cluster expansion for accurate and transferable interatomic potentials** (Drautz), *Phys. Rev. B* 99, 014104 (2019) ([10.1103/PhysRevB.99.014104](https://doi.org/10.1103/PhysRevB.99.014104))• **Graph atomic cluster expansion for semilocal interactions beyond equivariant message passing** (Bochkarev, Lysogorskiy, Drautz), *Phys. Rev. X* 14, 021036 (2024)                                                                              |
+| **Prof. Olexandr Isayev** (Carnegie Mellon) & **Prof. Adrian Roitberg** (U. Florida) | ANI, AIMNet2                 | • **ANI-1: an extensible neural network potential with DFT accuracy at force field computational cost** (Smith, Isayev, Roitberg), *Chem. Sci.* 8, 3192 (2017) ([10.1039/C6SC05720A](https://doi.org/10.1039/C6SC05720A))• **AIMNet2: a neural network potential to meet your neutral, charged, organic, and elemental-organic needs** (Anstine, Zubatyuk, Isayev), *Chem. Sci.* 16, 10228 (2025) ([10.1039/d4sc08572h](https://doi.org/10.1039/d4sc08572h)) |
+| **Prof. Klaus-Robert Müller** (TU Berlin / BIFOLD)                                        | SchNet, SpookyNet, So3krates | • **SchNet – A deep learning architecture for molecules and materials** (Schütt, Sauceda, Kindermans, Tkatchenko, Müller), *J. Chem. Phys.* 148, 241722 (2018) ([10.1063/1.5019779](https://doi.org/10.1063/1.5019779))                                                                                                                                                                                                                                           |
 
 ### Companies & institutes
 
-| Group | Models | Representative papers |
-|-------|--------|-----------------------|
-| **DP Technology / AISI Beijing** (Weinan E, Linfeng Zhang) | DeePMD-kit, DPA-2, DPA-3 | • **Deep Potential Molecular Dynamics** (Zhang, Han, Wang, Car, E), *Phys. Rev. Lett.* 120, 143001 (2018) ([10.1103/PhysRevLett.120.143001](https://doi.org/10.1103/PhysRevLett.120.143001))<br>• **DPA-2: a large atomic model as a multi-task learner** (Zhang et al.), *npj Comput. Mater.* 10, 293 (2024). arXiv: [2312.15492](https://arxiv.org/abs/2312.15492) |
-| **Google DeepMind** | GNoME | • **Scaling deep learning for materials discovery** (Merchant et al.), *Nature* 624, 80 (2023) ([10.1038/s41586-023-06735-6](https://doi.org/10.1038/s41586-023-06735-6)) |
-| **Preferred Networks & ENEOS** (Japan) | PFP (Matlantis) | • **Towards universal neural network potential for material discovery applicable to arbitrary combination of 45 elements** (Takamoto et al.), *Nat. Commun.* 13, 2991 (2022) ([10.1038/s41467-022-30687-9](https://doi.org/10.1038/s41467-022-30687-9)) |
-| **NVIDIA** | ALCHEMI (toolkit for running/fine-tuning MLIPs on GPUs) | No dedicated paper |
+| Group                                                            | Models                                                  | Representative papers                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **DP Technology / AISI Beijing** (Weinan E, Linfeng Zhang) | DeePMD-kit, DPA-2, DPA-3                                | • **Deep Potential Molecular Dynamics** (Zhang, Han, Wang, Car, E), *Phys. Rev. Lett.* 120, 143001 (2018) ([10.1103/PhysRevLett.120.143001](https://doi.org/10.1103/PhysRevLett.120.143001))• **DPA-2: a large atomic model as a multi-task learner** (Zhang et al.), *npj Comput. Mater.* 10, 293 (2024). arXiv: [2312.15492](https://arxiv.org/abs/2312.15492) |
+| **Google DeepMind**                                        | GNoME                                                   | • **Scaling deep learning for materials discovery** (Merchant et al.), *Nature* 624, 80 (2023) ([10.1038/s41586-023-06735-6](https://doi.org/10.1038/s41586-023-06735-6))                                                                                                                                                                                                |
+| **Preferred Networks & ENEOS** (Japan)                     | PFP (Matlantis)                                         | • **Towards universal neural network potential for material discovery applicable to arbitrary combination of 45 elements** (Takamoto et al.), *Nat. Commun.* 13, 2991 (2022) ([10.1038/s41467-022-30687-9](https://doi.org/10.1038/s41467-022-30687-9))                                                                                                                  |
+| **NVIDIA**                                                 | ALCHEMI (toolkit for running/fine-tuning MLIPs on GPUs) | No dedicated paper                                                                                                                                                                                                                                                                                                                                                               |
 
 ### Common starting points for fine-tuning
+
 MACE-MP-0 · FAIRChem/UMA · SevenNet · DPA (DeePMD) · MatGL (M3GNet/CHGNet) · Orb · PET-MAD
