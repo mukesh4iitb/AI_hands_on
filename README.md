@@ -1,6 +1,6 @@
 # Machine-Learning Interatomic Potentials (MLIPs): Models, Developers & Papers
 
-A curated guide to universal machine-learning interatomic potentials: who develops them, their key papers and code, and a [hands-on notebook](Hands-on/MLIPs.md) that runs them on real materials-property calculations.
+My personal learning notes on universal machine-learning interatomic potentials: who develops them, their key papers and code, and hands-on notebooks that run them on real materials-property calculations.
 
 **Explore this repository**
 
@@ -15,17 +15,17 @@ A curated guide to universal machine-learning interatomic potentials: who develo
 
 ## Overview
 
-| # | Model / Framework                               | Developed by                                        |
-| - | ----------------------------------------------- | --------------------------------------------------- |
-| 1 | **MACE**                                  | Cambridge University                                |
-| 2 | **MatGL**                                 | MP group (group name is **MatML**)            |
-| 3 | **NequIP** & **Allegro**            | Boris Kozinsky group (Harvard)                      |
-| 4 | **MatterSim**                             | Microsoft (Microsoft Research AI for Science)       |
-| 5 | **FAIRChem** (UMA, eSEN, EquiformerV2…)  | Facebook (Meta) – FAIR Chemistry                   |
-| 6 | **Orb**                                   | Orbital Materials                                   |
-| 7 | **ALIGNN-FF** (JARVIS)                    | Dr. Kamal Choudhary (NIST)                          |
-| 8 | **HDNNP** (Behler–Parrinello NN), RuNNer | Prof. Jörg Behler group (Ruhr-Universität Bochum) |
-| 9 | **ænet** (Behler–Parrinello ANN potentials), ænet-PyTorch | Prof. Nongnuch Artrith group (Utrecht University) |
+| # | Model / Framework                                                  | Developed by                                        |
+| - | ------------------------------------------------------------------ | --------------------------------------------------- |
+| 1 | **MACE**                                                     | Cambridge University                                |
+| 2 | **MatGL**                                                    | MP group (group name is **MatML**)            |
+| 3 | **NequIP** & **Allegro**                               | Boris Kozinsky group (Harvard)                      |
+| 4 | **MatterSim**                                                | Microsoft (Microsoft Research AI for Science)       |
+| 5 | **FAIRChem** (UMA, eSEN, EquiformerV2…)                     | Facebook (Meta) – FAIR Chemistry                   |
+| 6 | **Orb**                                                      | Orbital Materials                                   |
+| 7 | **ALIGNN-FF** (JARVIS)                                       | Dr. Kamal Choudhary (NIST)                          |
+| 8 | **HDNNP** (Behler–Parrinello NN), RuNNer                    | Prof. Jörg Behler group (Ruhr-Universität Bochum) |
+| 9 | **ænet** (Behler–Parrinello ANN potentials), ænet-PyTorch | Prof. Nongnuch Artrith group (Utrecht University)   |
 
 > Note on #2: MatGL is developed by Shyue Ping Ong's **Materials Virtual Lab** (UC San Diego) together with the Materials Project and Intel Labs. Its ecosystem is called **MatML**.
 
@@ -50,13 +50,13 @@ MatGL (MP group / MatML)
  └── MatCalc
 ```
 
-| Tool                                                                                             | Paper                                                                                                                                                                                                                                                                                                                                         |
-| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **MatGL**                                                                                  | **Materials Graph Library (MatGL), an open-source graph deep learning library for materials science and chemistry** (Ko, Deng, Nassar, … Ceder, Miret, Ong), *npj Computational Materials* 2025 ([10.1038/s41524-025-01742-y](https://doi.org/10.1038/s41524-025-01742-y)). arXiv: [2503.03837](https://arxiv.org/abs/2503.03837)      |
-| **M3GNet** (main MatGL potential)                                                          | **A universal graph deep learning interatomic potential for the periodic table** (Chen & Ong), *Nature Computational Science* 2022 ([10.1038/s43588-022-00349-3](https://doi.org/10.1038/s43588-022-00349-3)). arXiv: [2202.02450](https://arxiv.org/abs/2202.02450)                                                                    |
-| **MatPES**                                                                                 | **A Foundational Potential Energy Surface Dataset for Materials** (Kaplan, Liu, Qi, … Persson, Ong), 2025. arXiv: [2503.04070](https://arxiv.org/abs/2503.04070)                                                                                                                                                                        |
+| Tool                                                                                             | Paper                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **MatGL**                                                                                  | **Materials Graph Library (MatGL), an open-source graph deep learning library for materials science and chemistry** (Ko, Deng, Nassar, … Ceder, Miret, Ong), *npj Computational Materials* 2025 ([10.1038/s41524-025-01742-y](https://doi.org/10.1038/s41524-025-01742-y)). arXiv: [2503.03837](https://arxiv.org/abs/2503.03837)                              |
+| **M3GNet** (main MatGL potential)                                                          | **A universal graph deep learning interatomic potential for the periodic table** (Chen & Ong), *Nature Computational Science* 2022 ([10.1038/s43588-022-00349-3](https://doi.org/10.1038/s43588-022-00349-3)). arXiv: [2202.02450](https://arxiv.org/abs/2202.02450)                                                                                            |
+| **MatPES**                                                                                 | **A Foundational Potential Energy Surface Dataset for Materials** (Kaplan, Liu, Qi, … Persson, Ong), 2025. arXiv: [2503.04070](https://arxiv.org/abs/2503.04070)                                                                                                                                                                                                |
 | **MatCalc**                                                                                | **MatCalc: A Workflow Harness for Materials Property Calculation and Benchmarking** (Runze Liu, Atul C. Thakur, Mgcini Keith Phuthi, Sojung Koo, Ji Qi, Tsz Wai Ko, Andrew S. Rosen, Shyue Ping Ong), 2026. arXiv: [2611.40407](https://arxiv.org/abs/2611.40407). Code: [github.com/materialsvirtuallab/matcalc](https://github.com/materialsvirtuallab/matcalc) |
-| **CHGNet** (Prof. Gerbrand Ceder, UC Berkeley / Materials Project; also included in MatGL) | **CHGNet as a pretrained universal neural network potential for charge-informed atomistic modelling** (Deng, Zhong, Jun, Riebesell, Han, Bartel, Ceder), *Nature Machine Intelligence* 5, 1031 (2023) ([10.1038/s42256-023-00716-3](https://doi.org/10.1038/s42256-023-00716-3)). arXiv: [2302.14231](https://arxiv.org/abs/2302.14231) |
+| **CHGNet** (Prof. Gerbrand Ceder, UC Berkeley / Materials Project; also included in MatGL) | **CHGNet as a pretrained universal neural network potential for charge-informed atomistic modelling** (Deng, Zhong, Jun, Riebesell, Han, Bartel, Ceder), *Nature Machine Intelligence* 5, 1031 (2023) ([10.1038/s42256-023-00716-3](https://doi.org/10.1038/s42256-023-00716-3)). arXiv: [2302.14231](https://arxiv.org/abs/2302.14231)                         |
 
 > Prof. Gerbrand Ceder (Materials Project co-founder) is counted here within MatML. He is a co-author on the MatGL and MatPES papers.
 
@@ -122,7 +122,6 @@ FAIRChem (Facebook / Meta)
 
 ## 9. Prof. Nongnuch Artrith group → ænet
 
-
 - **ænet:** **Implementation of artificial neural-network potentials for atomistic materials simulations: Performance for TiO<sub>2</sub>** (Artrith & Urban), *Comput. Mater. Sci.* 114, 135 (2016) ([10.1016/j.commatsci.2015.11.047](https://doi.org/10.1016/j.commatsci.2015.11.047))
 - **Chebyshev descriptor:** **Efficient and accurate machine-learning interpolation of atomic energies in compositions with many species** (Artrith, Urban & Ceder), *Phys. Rev. B* 96, 014112 (2017) ([10.1103/PhysRevB.96.014112](https://doi.org/10.1103/PhysRevB.96.014112))
 - **ænet–LAMMPS interface:** (Chen, Morawietz, Mori, Markland & Artrith), *J. Chem. Phys.* 155, 074801 (2021) ([10.1063/5.0063880](https://doi.org/10.1063/5.0063880))
@@ -131,19 +130,19 @@ FAIRChem (Facebook / Meta)
 
 ### Codes implementing the Behler–Parrinello method
 
-| Code | Developed by | Language & hardware | Highlights | Paper | PyTorch version |
-| ---- | ------------ | ------------------- | ---------- | ----- | --------------- |
-| [**RuNNer**](https://gitlab.com/runner-suite/runner2) | Prof. Jörg Behler group (Ruhr-Universität Bochum) | Fortran; CPU (OpenMP + MPI); ASE and LAMMPS interfaces | The reference HDNNP code: 2nd-, 3rd- and 4th-generation HDNNPs, including long-range electrostatics and non-local charge transfer | **RuNNer 2.0: A Software Suite for High-Dimensional Neural Network Potentials**, arXiv: [2607.17978](https://arxiv.org/abs/2607.17978) (2026) | None found |
-| [**n2p2**](https://github.com/CompPhysVienna/n2p2) | Andreas Singraber, Christoph Dellago group (University of Vienna), with Jörg Behler | C++; MPI; LAMMPS interface | Fast parallel training and LAMMPS molecular dynamics for 2nd-generation HDNNPs | **Library-based LAMMPS implementation of high-dimensional neural network potentials** (Singraber, Behler & Dellago), *J. Chem. Theory Comput.* 15, 1827 (2019) ([10.1021/acs.jctc.8b00770](https://doi.org/10.1021/acs.jctc.8b00770)) | None found |
-| [**ænet**](https://github.com/atomisticnet/aenet) | Prof. Nongnuch Artrith & Dr. Alexander Urban | Fortran; MPI; Python (ASE) and LAMMPS interfaces | Chebyshev descriptor whose size does not grow with the number of elements, so it handles many chemical species | Artrith & Urban, *Comput. Mater. Sci.* 114, 135 (2016) ([10.1016/j.commatsci.2015.11.047](https://doi.org/10.1016/j.commatsci.2015.11.047)) | [**ænet-PyTorch**](https://github.com/atomisticnet/aenet-PyTorch): GPU training on energies and forces; *J. Chem. Phys.* 158, 164105 (2023) ([10.1063/5.0146803](https://doi.org/10.1063/5.0146803)) |
+| Code                                                       | Developed by                                                                         | Language & hardware                                    | Highlights                                                                                                                        | Paper                                                                                                                                                                                                                                        | PyTorch version                                                                                                                                                                                             |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**RuNNer**](https://gitlab.com/runner-suite/runner2) | Prof. Jörg Behler group (Ruhr-Universität Bochum)                                  | Fortran; CPU (OpenMP + MPI); ASE and LAMMPS interfaces | The reference HDNNP code: 2nd-, 3rd- and 4th-generation HDNNPs, including long-range electrostatics and non-local charge transfer | **RuNNer 2.0: A Software Suite for High-Dimensional Neural Network Potentials**, arXiv: [2607.17978](https://arxiv.org/abs/2607.17978) (2026)                                                                                           | None found                                                                                                                                                                                                  |
+| [**n2p2**](https://github.com/CompPhysVienna/n2p2)    | Andreas Singraber, Christoph Dellago group (University of Vienna), with Jörg Behler | C++; MPI; LAMMPS interface                             | Fast parallel training and LAMMPS molecular dynamics for 2nd-generation HDNNPs                                                    | **Library-based LAMMPS implementation of high-dimensional neural network potentials** (Singraber, Behler & Dellago), *J. Chem. Theory Comput.* 15, 1827 (2019) ([10.1021/acs.jctc.8b00770](https://doi.org/10.1021/acs.jctc.8b00770)) | None found                                                                                                                                                                                                  |
+| [**ænet**](https://github.com/atomisticnet/aenet)    | Prof. Nongnuch Artrith & Dr. Alexander Urban                                         | Fortran; MPI; Python (ASE) and LAMMPS interfaces       | Chebyshev descriptor whose size does not grow with the number of elements, so it handles many chemical species                    | Artrith & Urban, *Comput. Mater. Sci.* 114, 135 (2016) ([10.1016/j.commatsci.2015.11.047](https://doi.org/10.1016/j.commatsci.2015.11.047))                                                                                                 | [**ænet-PyTorch**](https://github.com/atomisticnet/aenet-PyTorch): GPU training on energies and forces; *J. Chem. Phys.* 158, 164105 (2023) ([10.1063/5.0146803](https://doi.org/10.1063/5.0146803)) |
 
 Other PyTorch codes built on Behler–Parrinello-type networks:
 
-| Code | Developed by | What it is | Paper |
-| ---- | ------------ | ---------- | ----- |
-| [**TorchANI**](https://github.com/aiqm/torchani) | Roitberg (U. Florida) & Isayev (Carnegie Mellon) groups | PyTorch implementation of the ANI potentials, which use modified Behler–Parrinello symmetry functions | Gao et al., *J. Chem. Inf. Model.* (2020) ([10.1021/acs.jcim.0c00451](https://doi.org/10.1021/acs.jcim.0c00451)) |
-| [**AMPtorch**](https://github.com/ulissigroup/amptorch) | Ulissi group (Carnegie Mellon) | PyTorch successor to the Atomistic Machine-learning Package (Amp), with GPU support | No dedicated paper |
-| [**SchNetPack**](https://github.com/atomistic-machine-learning/schnetpack) | Müller & Tkatchenko groups (TU Berlin / Luxembourg) | PyTorch library that includes Behler–Parrinello networks with (weighted) atom-centred symmetry functions alongside SchNet | Schütt et al., *J. Chem. Theory Comput.* 15, 448 (2019) ([10.1021/acs.jctc.8b00908](https://doi.org/10.1021/acs.jctc.8b00908)) |
+| Code                                                                            | Developed by                                            | What it is                                                                                                                 | Paper                                                                                                                            |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| [**TorchANI**](https://github.com/aiqm/torchani)                           | Roitberg (U. Florida) & Isayev (Carnegie Mellon) groups | PyTorch implementation of the ANI potentials, which use modified Behler–Parrinello symmetry functions                     | Gao et al., *J. Chem. Inf. Model.* (2020) ([10.1021/acs.jcim.0c00451](https://doi.org/10.1021/acs.jcim.0c00451))                |
+| [**AMPtorch**](https://github.com/ulissigroup/amptorch)                    | Ulissi group (Carnegie Mellon)                          | PyTorch successor to the Atomistic Machine-learning Package (Amp), with GPU support                                        | No dedicated paper                                                                                                               |
+| [**SchNetPack**](https://github.com/atomistic-machine-learning/schnetpack) | Müller & Tkatchenko groups (TU Berlin / Luxembourg)    | PyTorch library that includes Behler–Parrinello networks with (weighted) atom-centred symmetry functions alongside SchNet | Schütt et al., *J. Chem. Theory Comput.* 15, 448 (2019) ([10.1021/acs.jctc.8b00908](https://doi.org/10.1021/acs.jctc.8b00908)) |
 
 ---
 
