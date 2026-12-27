@@ -10,7 +10,9 @@
 
 ### 1. First classification: physics-based potentials (PBPs) vs MLIPs
 
-![Fig. 1 of [1]: (a) physics-based potentials vs (b) machine-learning potentials](../../images/BPBs_vs_MLIPs.png)
+<p align="center">
+  <img src="../../images/BPBs_vs_MLIPs.png" alt="Fig. 1 of [1]: (a) physics-based potentials vs (b) machine-learning potentials" width="50%">
+</p>
 
 *Fig. 1 of [1], which is adapted from Y. Mishin, "Machine-learning interatomic potentials for materials science", [Acta Mater. 214, 116980 (2021)](https://doi.org/10.1016/j.actamat.2021.116980).*
 
