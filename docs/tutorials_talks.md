@@ -6,20 +6,9 @@ Recorded workshops, hands-on tutorials and lectures on machine learning for atom
 
 **Contents**
 
-0. [Upcoming workshops, conferences & lecture series](#0-upcoming-workshops-conferences--lecture-series)
 1. [Workshops, schools & lecture series](#1-workshops-schools--lecture-series)
 2. [Legends of AI/ML and their groups](#2-legends-of-aiml-and-their-groups)
 3. [Budding stars of AI/ML](#3-budding-stars-of-aiml)
-
----
-
-## 0. Upcoming workshops, conferences & lecture series
-
-Registration status was last checked on 24 Dec 2026; confirm on the event page before applying.
-
-| # | Event | Organizers | Dates | Place | Format & cost | Registration | Link |
-| - | ----- | ---------- | ----- | ----- | ------------- | ------------ | ---- |
-| 1 | **MLPfits 2027**: *Machine Learning Potentials: from interfaces to solution*, a 5-day hands-on tutorial workshop. Covers HDNNPs (2nd–4th generation, long-range interactions, RuNNer2), ACE and GRACE (training and fine-tuning foundational GRACE potentials), and validation of ML interatomic potentials. | Prof. Jörg Behler & Prof. Ralf Drautz | 15–19 Feb 2027 (Mon 8:30 a.m. – Fri noon) | Ruhr-Universität Bochum, Germany | Onsite only; tutorial lectures + hands-on computer sessions; free of charge (travel and accommodation not covered) | **Closed** (no deadline listed); contact: potentials@icams.rub.de | [Workshop page](https://www.theochem2.ruhr-uni-bochum.de/tc/workshops.html.en) |
 
 ---
 
