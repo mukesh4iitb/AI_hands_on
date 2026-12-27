@@ -1,8 +1,8 @@
 # Atomistic Datasets for Machine Learning
 
-[← Back to the main page (MLIP models)](../README.md) · [Hands-on foundations →](foundations.md)
+[← Back to the main page (MLIP models)](../README.md) · [Hands-on: MLIPs →](../Hands-on/MLIPs.md) · [Hands-on: foundations →](../Hands-on/foundations.md) · [MLIPs workshops, tutorials and talks →](tutorials_talks.md) · [MLIP reviews →](mlip_reviews.md)
 
-Datasets used to train and benchmark machine-learning interatomic potentials, from small-molecule databases to large inorganic, catalysis, polymer and out-of-distribution test sets.
+Datasets used to train and benchmark machine-learning interatomic potentials, from small-molecule databases to large inorganic, catalysis, polymer and out-of-distribution test sets. For a broader list of public tools and databases for atomistic machine learning, see the [data and tools curated by Prof. N. Artrith](https://github.com/atomisticnet/tools-and-data).
 
 
 | #  | Dataset                                                                                                                                                                                                                                                | Domain                                                 | Developed by / partners                                            | Journal                                                                                                                                                                                                | arXiv                                                 |

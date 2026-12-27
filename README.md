@@ -1,29 +1,15 @@
 # Machine-Learning Interatomic Potentials (MLIPs): Models, Developers & Papers
 
-A curated guide to universal machine-learning interatomic potentials: who develops them, their key papers and code, and a hands-on notebook that runs them on real materials-property calculations.
+A curated guide to universal machine-learning interatomic potentials: who develops them, their key papers and code, and a [hands-on notebook](Hands-on/MLIPs.md) that runs them on real materials-property calculations.
 
 **Explore this repository**
 
-| Part | What it covers |
-|------|----------------|
-| **MLIP models** (this page) | Hands-on MatCalc notebook, model overview, and papers for each developer group |
-| [**Atomistic datasets**](docs/datasets.md) | Training and benchmark datasets (GDB, QM9, ANI, MPtrj, MatPES, OMat24, OMol25, WBM, …) with journal and arXiv links |
-| [**Hands-on foundations**](docs/foundations.md) | NumPy from scratch, scikit-learn and data-visualization notebooks |
-
----
-
-## Hands-on: [Materials Science with MatCalc & Universal ML Potentials](matcalc_handson.ipynb)
-
-A hands-on tour of computational materials science, inspired by a [tutorial by Prof. Anubhav Jain](https://www.youtube.com/watch?v=57Elhe4IIhI), combining `pymatgen`, `matcalc`, and universal machine-learning interatomic potentials.
-
-**Topics Covered:**
-
-- Loading and visualizing crystal structures (`pymatgen`, `crystal_toolkit`) from CIF files (`structures/`, `structures_batch/`)
-- Structure perturbation and lattice scaling
-- Structure relaxation with universal force-field calculators (`PBE`, `r2SCAN`, and `MACE-MP`)
-- Surface energy calculations by generating slabs from bulk structures
-- Phonon calculations, including band structure, density of states, and heat capacity vs. temperature
-- Batch elastic property calculations (bulk and shear modulus, elastic tensor) across a set of CIF structures
+- MLIP models (this page)
+- [Atomistic datasets](docs/datasets.md)
+- [MLIPs workshops, tutorials and talks](docs/tutorials_talks.md)
+- [MLIP reviews](docs/mlip_reviews.md)
+- [Hands-on: MLIPs](Hands-on/MLIPs.md)
+- [Hands-on: foundations](Hands-on/foundations.md)
 
 ---
 
@@ -37,8 +23,9 @@ A hands-on tour of computational materials science, inspired by a [tutorial by P
 | 4 | **MatterSim**                             | Microsoft (Microsoft Research AI for Science)       |
 | 5 | **FAIRChem** (UMA, eSEN, EquiformerV2…)  | Facebook (Meta) – FAIR Chemistry                   |
 | 6 | **Orb**                                   | Orbital Materials                                   |
-| 7 | **HDNNP** (Behler–Parrinello NN), RuNNer | Prof. Jörg Behler group (Ruhr-Universität Bochum) |
-| 8 | **ALIGNN-FF** (JARVIS)                    | Dr. Kamal Choudhary (NIST)                          |
+| 7 | **ALIGNN-FF** (JARVIS)                    | Dr. Kamal Choudhary (NIST)                          |
+| 8 | **HDNNP** (Behler–Parrinello NN), RuNNer | Prof. Jörg Behler group (Ruhr-Universität Bochum) |
+| 9 | **ænet** (Behler–Parrinello ANN potentials), ænet-PyTorch | Prof. Nongnuch Artrith group (Utrecht University) |
 
 > Note on #2: MatGL is developed by Shyue Ping Ong's **Materials Virtual Lab** (UC San Diego) together with the Materials Project and Intel Labs. Its ecosystem is called **MatML**.
 
@@ -115,14 +102,7 @@ FAIRChem (Facebook / Meta)
 
 ---
 
-## 7. Prof. Jörg Behler group → HDNNP
-
-- **Generalized neural-network representation of high-dimensional potential-energy surfaces** (Behler & Parrinello), *Phys. Rev. Lett.* 98, 146401 (2007) ([10.1103/PhysRevLett.98.146401](https://doi.org/10.1103/PhysRevLett.98.146401))
-- **A fourth-generation high-dimensional neural network potential with accurate electrostatics including non-local charge transfer** (Ko, Finkler, Goedecker, Behler), *Nat. Commun.* 12, 398 (2021) ([10.1038/s41467-020-20427-2](https://doi.org/10.1038/s41467-020-20427-2)). arXiv: [2009.06484](https://arxiv.org/abs/2009.06484)
-
----
-
-## 8. Dr. Kamal Choudhary (NIST) → ALIGNN-FF
+## 7. Dr. Kamal Choudhary (NIST) → ALIGNN-FF
 
 - **Unified graph neural network force-field for the periodic table: solid state applications** (Kamal Choudhary, Brian DeCost, Lily Major, Keith Butler, Jeyan Thiyagalingam, Francesca Tavazza), *Digital Discovery* 2, 346 (2023) ([10.1039/D2DD00096B](https://doi.org/10.1039/D2DD00096B)). arXiv: [2209.05554](https://arxiv.org/abs/2209.05554)
 - **ALIGNN-d: Efficient and interpretable graph network representation for angle-dependent properties applied to optical spectroscopy** (Tim Hsu, Tuan Anh Pham, Nathan Keilbart, Stephen Weitzner, James Chapman, Penghao Xiao, S. Roger Qiu, Xiao Chen, Brandon C. Wood), *npj Computational Materials* 8, 151 (2022) ([10.1038/s41524-022-00841-4](https://doi.org/10.1038/s41524-022-00841-4)). arXiv: [2109.11576](https://arxiv.org/abs/2109.11576)
@@ -132,7 +112,42 @@ FAIRChem (Facebook / Meta)
 
 ---
 
-## 9. Other major groups developing & fine-tuning MLIPs
+## 8. Prof. Jörg Behler group → HDNNP
+
+- **Generalized neural-network representation of high-dimensional potential-energy surfaces** (Behler & Parrinello), *Phys. Rev. Lett.* 98, 146401 (2007) ([10.1103/PhysRevLett.98.146401](https://doi.org/10.1103/PhysRevLett.98.146401))
+- **A fourth-generation high-dimensional neural network potential with accurate electrostatics including non-local charge transfer** (Ko, Finkler, Goedecker, Behler), *Nat. Commun.* 12, 398 (2021) ([10.1038/s41467-020-20427-2](https://doi.org/10.1038/s41467-020-20427-2)). arXiv: [2009.06484](https://arxiv.org/abs/2009.06484)
+- Code: [RuNNer](https://www.theochem2.ruhr-uni-bochum.de/tc/software/runner.html.en) ([RuNNer 2 on GitLab](https://gitlab.com/runner-suite/runner2)); see the [table of Behler–Parrinello codes](#codes-implementing-the-behlerparrinello-method) below.
+
+---
+
+## 9. Prof. Nongnuch Artrith group → ænet
+
+
+- **ænet:** **Implementation of artificial neural-network potentials for atomistic materials simulations: Performance for TiO<sub>2</sub>** (Artrith & Urban), *Comput. Mater. Sci.* 114, 135 (2016) ([10.1016/j.commatsci.2015.11.047](https://doi.org/10.1016/j.commatsci.2015.11.047))
+- **Chebyshev descriptor:** **Efficient and accurate machine-learning interpolation of atomic energies in compositions with many species** (Artrith, Urban & Ceder), *Phys. Rev. B* 96, 014112 (2017) ([10.1103/PhysRevB.96.014112](https://doi.org/10.1103/PhysRevB.96.014112))
+- **ænet–LAMMPS interface:** (Chen, Morawietz, Mori, Markland & Artrith), *J. Chem. Phys.* 155, 074801 (2021) ([10.1063/5.0063880](https://doi.org/10.1063/5.0063880))
+- **ænet-PyTorch:** **ænet-PyTorch: a GPU-supported implementation for machine learning atomic potentials training** (López-Zorrilla, Aretxabaleta, Yeu, Etxebarria, Manzano & Artrith), *J. Chem. Phys.* 158, 164105 (2023) ([10.1063/5.0146803](https://doi.org/10.1063/5.0146803)). arXiv: [2302.09406](https://arxiv.org/abs/2302.09406)
+- Code: [github.com/atomisticnet/aenet](https://github.com/atomisticnet/aenet) · [github.com/atomisticnet/aenet-PyTorch](https://github.com/atomisticnet/aenet-PyTorch)
+
+### Codes implementing the Behler–Parrinello method
+
+| Code | Developed by | Language & hardware | Highlights | Paper | PyTorch version |
+| ---- | ------------ | ------------------- | ---------- | ----- | --------------- |
+| [**RuNNer**](https://gitlab.com/runner-suite/runner2) | Prof. Jörg Behler group (Ruhr-Universität Bochum) | Fortran; CPU (OpenMP + MPI); ASE and LAMMPS interfaces | The reference HDNNP code: 2nd-, 3rd- and 4th-generation HDNNPs, including long-range electrostatics and non-local charge transfer | **RuNNer 2.0: A Software Suite for High-Dimensional Neural Network Potentials**, arXiv: [2607.17978](https://arxiv.org/abs/2607.17978) (2026) | None found |
+| [**n2p2**](https://github.com/CompPhysVienna/n2p2) | Andreas Singraber, Christoph Dellago group (University of Vienna), with Jörg Behler | C++; MPI; LAMMPS interface | Fast parallel training and LAMMPS molecular dynamics for 2nd-generation HDNNPs | **Library-based LAMMPS implementation of high-dimensional neural network potentials** (Singraber, Behler & Dellago), *J. Chem. Theory Comput.* 15, 1827 (2019) ([10.1021/acs.jctc.8b00770](https://doi.org/10.1021/acs.jctc.8b00770)) | None found |
+| [**ænet**](https://github.com/atomisticnet/aenet) | Prof. Nongnuch Artrith & Dr. Alexander Urban | Fortran; MPI; Python (ASE) and LAMMPS interfaces | Chebyshev descriptor whose size does not grow with the number of elements, so it handles many chemical species | Artrith & Urban, *Comput. Mater. Sci.* 114, 135 (2016) ([10.1016/j.commatsci.2015.11.047](https://doi.org/10.1016/j.commatsci.2015.11.047)) | [**ænet-PyTorch**](https://github.com/atomisticnet/aenet-PyTorch): GPU training on energies and forces; *J. Chem. Phys.* 158, 164105 (2023) ([10.1063/5.0146803](https://doi.org/10.1063/5.0146803)) |
+
+Other PyTorch codes built on Behler–Parrinello-type networks:
+
+| Code | Developed by | What it is | Paper |
+| ---- | ------------ | ---------- | ----- |
+| [**TorchANI**](https://github.com/aiqm/torchani) | Roitberg (U. Florida) & Isayev (Carnegie Mellon) groups | PyTorch implementation of the ANI potentials, which use modified Behler–Parrinello symmetry functions | Gao et al., *J. Chem. Inf. Model.* (2020) ([10.1021/acs.jcim.0c00451](https://doi.org/10.1021/acs.jcim.0c00451)) |
+| [**AMPtorch**](https://github.com/ulissigroup/amptorch) | Ulissi group (Carnegie Mellon) | PyTorch successor to the Atomistic Machine-learning Package (Amp), with GPU support | No dedicated paper |
+| [**SchNetPack**](https://github.com/atomistic-machine-learning/schnetpack) | Müller & Tkatchenko groups (TU Berlin / Luxembourg) | PyTorch library that includes Behler–Parrinello networks with (weighted) atom-centred symmetry functions alongside SchNet | Schütt et al., *J. Chem. Theory Comput.* 15, 448 (2019) ([10.1021/acs.jctc.8b00908](https://doi.org/10.1021/acs.jctc.8b00908)) |
+
+---
+
+## 10. Other major groups developing & fine-tuning MLIPs
 
 ### Academic groups
 
