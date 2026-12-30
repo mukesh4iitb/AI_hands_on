@@ -255,12 +255,3 @@ Papers behind the basics that the MLIP work builds on: the Python tools, classic
 *   **Year:** 2024
 *   **arXiv:** [2412.06264](https://arxiv.org/abs/2412.06264)
 *   **Why read it:** a tutorial, easier than the original
-
-### 13. Graph Neural Networks (bridge to MLIPs)
-
-#### Neural Message Passing for Quantum Chemistry
-
-*   **Authors:** Gilmer, Schoenholz, Riley, Vinyals, Dahl
-*   **Year:** 2017
-*   **arXiv:** [1704.01212](https://arxiv.org/abs/1704.01212)
-*   **Why read it:** the message-passing framework that MACE, NequIP and other graph-based MLIPs build on; read this before the [MLIP models](../README.md)
