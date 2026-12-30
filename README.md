@@ -9,6 +9,7 @@ My personal learning notes on universal machine-learning interatomic potentials:
 - [MLIPs workshops, tutorials and talks](docs/tutorials_talks.md)
 - [MLIP reviews](docs/mlip_reviews.md)
 - [Hands-on: MLIPs](Hands-on/MLIPs.md)
+- [Foundations of AI: reading list](docs/foundations_reading_list.md)
 - [Hands-on: foundations](Hands-on/foundations.md)
 
 ---

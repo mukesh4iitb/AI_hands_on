@@ -4,6 +4,8 @@
 
 From-scratch code and notebooks covering the numerical and classical machine-learning basics that the MLIP work builds on.
 
+Background papers for these tools and methods: [Foundations of AI: reading list](../docs/foundations_reading_list.md).
+
 ## 1. [NumPy for AI](../codes/numpy_for_AI.py)
 
 A from-scratch walkthrough of the NumPy building blocks behind neural networks, based on the NPTEL course ["Mathematical Foundations of Generative AI"](https://www.youtube.com/watch?v=E79ld44pfGM) by Prof. Prathosh A P (IISc).
